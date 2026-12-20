@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Rollover Daily Todos</title>
+		<style>body { margin: 0; }</style>
+	</head>
+	<body>
+		<script>
+			// Only the parent RemNote frame can deliver SDK messages.
+			window.addEventListener('message', event => {
+				if (event.source !== window.parent) event.stopImmediatePropagation();
+			}, true);
+			const widget = new URLSearchParams(location.search).get('widgetName');
+			if (widget === 'index' || widget === 'review') {
+				const script = document.createElement('script');
+				script.src = widget === 'index' ? './index.js' : './review.js';
+				document.body.appendChild(script);
+			} else {
+				document.body.textContent = 'Open Rollover Daily Todos from RemNote.';
+			}
+		</script>
+	</body>
+</html>
