@@ -5,13 +5,13 @@
 	"author": "coldenate",
 	"repoUrl": "https://github.com/coldenate/rollover-daily-todos",
 	"version": {
-		"major": 1,
-		"minor": 10,
-		"patch": 4
+		"major": 2,
+		"minor": 0,
+		"patch": 0
 	},
 	"theme": [],
 	"enableOnMobile": true,
-	"description": "✅ Automate moving unfinished todos to the next day, daily.",
+	"description": "Bring unfinished tasks from daily notes and projects into Today or a document you choose. Preview, schedule, or roll over now.",
 	"requestNative": false,
 	"requiredScopes": [
 		{

@@ -1,0 +1,40 @@
+name: Verify rollover
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install remnote-plugin validate
+      - run: npx playwright install --with-deps chromium
+      - run: npm run verify
+        env:
+          ROLLOVER_BROWSER_SCREENSHOTS_DIR: test-results/screenshots
+      - name: Retain browser evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-evidence
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Save validated plugin
+        uses: actions/upload-artifact@v7
+        with:
+          name: rollover-daily-todos
+          path: PluginZip.zip
+          if-no-files-found: error
